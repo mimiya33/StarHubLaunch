@@ -75,8 +75,8 @@ export default function TestimonialsSection() {
   }, []);
 
   return (
-    <section id="testimonials" className="py-20" data-testid="testimonials-section">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="testimonials" className="py-20 px-8" data-testid="testimonials-section">
+      <div className="max-w-7xl mx-auto">
         <div 
           ref={elementRef}
           className={`text-center mb-16 transition-all duration-1000 ${

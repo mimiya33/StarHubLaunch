@@ -63,8 +63,8 @@ export default function PortfolioSection() {
     : portfolioItems.filter(item => item.category === activeFilter);
 
   return (
-    <section id="works" className="py-20 bg-secondary/50" data-testid="portfolio-section">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="works" className="py-20 px-8" data-testid="portfolio-section">
+      <div className="max-w-7xl mx-auto">
         <div 
           ref={elementRef}
           className={`text-center mb-16 transition-all duration-1000 ${

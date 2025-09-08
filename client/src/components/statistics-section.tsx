@@ -11,8 +11,8 @@ export default function StatisticsSection() {
   ];
 
   return (
-    <section className="py-20 bg-secondary/50" data-testid="statistics-section">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="py-20 px-8" data-testid="statistics-section">
+      <div className="max-w-7xl mx-auto">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           <div 
             className={`transition-all duration-1000 ${

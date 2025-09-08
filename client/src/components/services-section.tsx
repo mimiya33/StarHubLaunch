@@ -29,17 +29,12 @@ export default function ServicesSection() {
   };
 
   return (
-    <section id="features" className="py-20" data-testid="services-section">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="features" className="py-20 px-8" data-testid="services-section">
+      <div className="max-w-7xl mx-auto">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
-          <div 
-            ref={elementRef}
-            className={`transition-all duration-1000 ${
-              isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
-            }`}
-          >
-            <h2 className="text-4xl md:text-5xl font-serif font-bold mb-6" data-testid="services-title">
-              Ideas driven <span className="text-gradient">by passion</span>.
+          <div>
+            <h2 className="text-4xl md:text-5xl font-bold mb-6" data-testid="services-title">
+              Ideas driven by passion.
             </h2>
             <p className="text-xl text-muted-foreground mb-8" data-testid="services-description">
               Whether you are looking to create a new website from scratch or revamp your existing one, our team will help you to achieve your goals.
@@ -50,29 +45,25 @@ export default function ServicesSection() {
             </button>
           </div>
           
-          <div 
-            className={`space-y-4 transition-all duration-1000 delay-300 ${
-              isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
-            }`}
-          >
+          <div className="space-y-4">
             {services.map((service) => (
               <div key={service.id} className="accordion-item" data-testid={`accordion-item-${service.id}`}>
                 <button 
                   onClick={() => toggleAccordion(service.id)}
-                  className="w-full text-left p-6 bg-card rounded-lg border border-border hover:border-primary transition-all"
+                  className="w-full text-left p-6 bg-white rounded-xl border border-gray-200 hover:border-gray-300 transition-all shadow-sm"
                   data-testid={`button-accordion-${service.id}`}
                 >
                   <div className="flex justify-between items-center">
-                    <h3 className="text-xl font-semibold">{service.title}</h3>
+                    <h3 className="text-xl font-semibold text-foreground">{service.title}</h3>
                     <ChevronDown 
-                      className={`w-5 h-5 transition-transform ${
+                      className={`w-5 h-5 transition-transform text-muted-foreground ${
                         openAccordion === service.id ? 'rotate-180' : ''
                       }`}
                     />
                   </div>
                 </button>
                 {openAccordion === service.id && (
-                  <div className="p-6 bg-muted/50 rounded-lg mt-2 animate-fade-in" data-testid={`accordion-content-${service.id}`}>
+                  <div className="p-6 bg-gray-50 rounded-xl mt-2 animate-fade-in" data-testid={`accordion-content-${service.id}`}>
                     <p className="text-muted-foreground">{service.description}</p>
                   </div>
                 )}

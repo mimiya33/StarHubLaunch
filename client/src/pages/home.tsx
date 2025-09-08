@@ -11,6 +11,13 @@ import { useState } from "react";
 export default function Home() {
   const [isContactModalOpen, setIsContactModalOpen] = useState(false);
 
+  const scrollToSection = (sectionId: string) => {
+    const element = document.getElementById(sectionId);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   return (
     <div className="min-h-screen bg-background text-foreground">
       {/* Top notification bar */}
@@ -24,23 +31,23 @@ export default function Home() {
           <HeroSection onContactClick={() => setIsContactModalOpen(true)} />
           
           {/* Trusted Companies */}
-          <section className="py-16" data-testid="trusted-companies">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <p className="text-muted-foreground text-lg">Trusted by these amazing companies</p>
-          </div>
-          
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 items-center opacity-60 hover:opacity-100 transition-opacity">
-            {['Nike', 'Marvel', 'Lyft', 'VW'].map((company) => (
-              <div key={company} className="flex justify-center grayscale hover:grayscale-0 transition-all">
-                <div className="bg-white/10 p-4 rounded-lg">
-                  <span className="text-2xl font-bold">{company}</span>
-                </div>
+          <section className="py-16 bg-gradient-to-br from-yellow-100 to-orange-100" data-testid="trusted-companies">
+            <div className="max-w-7xl mx-auto px-8">
+              <div className="text-center mb-12">
+                <p className="text-muted-foreground text-lg">Trusted by these amazing companies</p>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
+              
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-8 items-center">
+                {['Nike', 'Marvel', 'Lyft', 'VW'].map((company) => (
+                  <div key={company} className="flex justify-center">
+                    <div className="p-4">
+                      <span className="text-2xl font-bold text-gray-600">{company}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
 
           <ServicesSection />
           <StatisticsSection />
@@ -95,21 +102,21 @@ export default function Home() {
           <TestimonialsSection />
           
           {/* CTA Section */}
-          <section className="py-20 gradient-bg" data-testid="cta-section">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <section className="py-20 gradient-bg text-white" data-testid="cta-section">
+            <div className="max-w-7xl mx-auto px-8 text-center">
               <div className="flex items-center justify-center gap-2 mb-4">
-                <span className="text-white">✦</span>
-                <span className="text-white font-semibold">Transform Your Business</span>
+                <span>✦</span>
+                <span className="font-semibold">Transform Your Business</span>
               </div>
-              <h2 className="text-4xl md:text-5xl font-serif font-bold mb-6 text-white">
+              <h2 className="text-4xl md:text-5xl font-bold mb-6">
                 Ready to get started?
               </h2>
-              <p className="text-xl text-white/90 mb-8 max-w-2xl mx-auto">
+              <p className="text-xl mb-8 max-w-2xl mx-auto opacity-90">
                 Discover how our tailored solutions can drive growth and innovation for your business.
               </p>
               <button 
                 onClick={() => setIsContactModalOpen(true)}
-                className="bg-white text-primary px-8 py-4 rounded-lg font-semibold text-lg transition-all transform hover:scale-105 shadow-lg"
+                className="bg-white text-primary px-8 py-4 rounded-lg font-semibold text-lg transition-all hover:bg-gray-100 shadow-lg"
                 data-testid="button-cta-contact"
               >
                 Send a Message
@@ -118,13 +125,40 @@ export default function Home() {
           </section>
 
           <Footer />
-          
-          <ContactModal 
-            isOpen={isContactModalOpen} 
-            onClose={() => setIsContactModalOpen(false)} 
-          />
         </div>
       </div>
+      
+      {/* Bottom Navigation */}
+      <div className="fixed bottom-8 left-1/2 transform -translate-x-1/2 bg-gray-800 text-white px-6 py-3 rounded-full shadow-lg z-50">
+        <div className="flex items-center space-x-8 text-sm">
+          <button 
+            onClick={() => scrollToSection('home')} 
+            className="hover:text-gray-300 transition-colors"
+          >
+            Home
+          </button>
+          <button className="hover:text-gray-300 transition-colors">
+            Features
+          </button>
+          <button className="hover:text-gray-300 transition-colors">
+            Works
+          </button>
+          <button className="hover:text-gray-300 transition-colors">
+            Testimonials
+          </button>
+          <button 
+            onClick={() => setIsContactModalOpen(true)}
+            className="hover:text-gray-300 transition-colors"
+          >
+            Contact
+          </button>
+        </div>
+      </div>
+      
+      <ContactModal 
+        isOpen={isContactModalOpen} 
+        onClose={() => setIsContactModalOpen(false)} 
+      />
     </div>
   );
 }
