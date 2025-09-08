@@ -1,5 +1,5 @@
-import { useState, useEffect } from "react";
-import { Rocket, Menu, X } from "lucide-react";
+import { useState } from "react";
+import { Menu, X, Instagram, Twitter, Youtube, Grid3x3 } from "lucide-react";
 
 interface NavigationProps {
   onContactClick: () => void;
@@ -7,16 +7,6 @@ interface NavigationProps {
 
 export default function Navigation({ onContactClick }: NavigationProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
@@ -28,127 +18,96 @@ export default function Navigation({ onContactClick }: NavigationProps) {
 
   return (
     <nav 
-      className={`fixed top-0 w-full z-50 navbar-glass transition-all duration-300 ${
-        isScrolled ? 'shadow-lg' : ''
-      }`}
+      className="relative z-50 px-8 py-6"
       data-testid="navigation"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center py-4">
-          {/* Logo */}
-          <div className="flex items-center space-x-2" data-testid="logo">
-            <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
-              <Rocket className="text-white text-sm" />
-            </div>
-            <span className="text-xl font-bold text-white">StartHub</span>
-          </div>
-          
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
-            <button 
-              onClick={() => scrollToSection('home')}
-              className="text-gray-300 hover:text-white transition-colors"
-              data-testid="nav-home"
-            >
-              Home
-            </button>
-            <button 
-              onClick={() => scrollToSection('features')}
-              className="text-gray-300 hover:text-white transition-colors"
-              data-testid="nav-features"
-            >
-              Features
-            </button>
-            <button 
-              onClick={() => scrollToSection('works')}
-              className="text-gray-300 hover:text-white transition-colors"
-              data-testid="nav-works"
-            >
-              Works
-            </button>
-            <button 
-              onClick={() => scrollToSection('testimonials')}
-              className="text-gray-300 hover:text-white transition-colors"
-              data-testid="nav-testimonials"
-            >
-              Testimonials
-            </button>
-            <button 
-              onClick={() => scrollToSection('contact')}
-              className="text-gray-300 hover:text-white transition-colors"
-              data-testid="nav-contact"
-            >
-              Contact
-            </button>
-          </div>
-          
-          {/* CTA Button */}
-          <div className="hidden md:block">
-            <button 
-              onClick={onContactClick}
-              className="bg-accent hover:bg-accent/90 text-white px-6 py-2 rounded-lg font-medium transition-all transform hover:scale-105"
-              data-testid="button-nav-contact"
-            >
-              Send Message
-            </button>
-          </div>
-          
-          {/* Mobile Menu Button */}
+      <div className="flex justify-between items-center">
+        {/* Logo */}
+        <div className="flex items-center space-x-3" data-testid="logo">
+          <Grid3x3 className="text-muted-foreground w-6 h-6" />
+          <span className="text-xl font-semibold text-foreground">hub</span>
+        </div>
+        
+        {/* Desktop Navigation */}
+        <div className="hidden md:flex items-center space-x-8">
           <button 
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="md:hidden text-white"
-            data-testid="button-mobile-menu"
+            onClick={() => scrollToSection('home')}
+            className="text-muted-foreground hover:text-foreground transition-colors"
+            data-testid="nav-home"
           >
-            {isMenuOpen ? <X className="text-xl" /> : <Menu className="text-xl" />}
+            Home
+          </button>
+          <button className="text-muted-foreground hover:text-foreground transition-colors">
+            Solutions
+          </button>
+          <button className="text-muted-foreground hover:text-foreground transition-colors">
+            Services
+          </button>
+          <button className="text-muted-foreground hover:text-foreground transition-colors">
+            Our Approach
+          </button>
+          <button className="text-muted-foreground hover:text-foreground transition-colors">
+            About
+          </button>
+          <button 
+            onClick={onContactClick}
+            className="text-muted-foreground hover:text-foreground transition-colors"
+          >
+            Contact
           </button>
         </div>
+        
+        {/* Social Icons */}
+        <div className="hidden md:flex items-center space-x-4">
+          <button className="text-muted-foreground hover:text-foreground transition-colors">
+            <Instagram className="w-5 h-5" />
+          </button>
+          <button className="text-muted-foreground hover:text-foreground transition-colors">
+            <Twitter className="w-5 h-5" />
+          </button>
+          <button className="text-muted-foreground hover:text-foreground transition-colors">
+            <Youtube className="w-5 h-5" />
+          </button>
+        </div>
+        
+        {/* Mobile Menu Button */}
+        <button 
+          onClick={() => setIsMenuOpen(!isMenuOpen)}
+          className="md:hidden text-foreground"
+          data-testid="button-mobile-menu"
+        >
+          {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+        </button>
       </div>
       
       {/* Mobile Menu */}
       {isMenuOpen && (
-        <div className="md:hidden bg-background/95 backdrop-blur border-t border-border">
+        <div className="md:hidden bg-card border-t border-border mt-4">
           <div className="px-4 py-4 space-y-4">
             <button 
               onClick={() => scrollToSection('home')}
-              className="block text-gray-300 hover:text-white transition-colors"
+              className="block text-muted-foreground hover:text-foreground transition-colors"
               data-testid="mobile-nav-home"
             >
               Home
             </button>
-            <button 
-              onClick={() => scrollToSection('features')}
-              className="block text-gray-300 hover:text-white transition-colors"
-              data-testid="mobile-nav-features"
-            >
-              Features
+            <button className="block text-muted-foreground hover:text-foreground transition-colors">
+              Solutions
             </button>
-            <button 
-              onClick={() => scrollToSection('works')}
-              className="block text-gray-300 hover:text-white transition-colors"
-              data-testid="mobile-nav-works"
-            >
-              Works
+            <button className="block text-muted-foreground hover:text-foreground transition-colors">
+              Services
             </button>
-            <button 
-              onClick={() => scrollToSection('testimonials')}
-              className="block text-gray-300 hover:text-white transition-colors"
-              data-testid="mobile-nav-testimonials"
-            >
-              Testimonials
+            <button className="block text-muted-foreground hover:text-foreground transition-colors">
+              Our Approach
             </button>
-            <button 
-              onClick={() => scrollToSection('contact')}
-              className="block text-gray-300 hover:text-white transition-colors"
-              data-testid="mobile-nav-contact"
-            >
-              Contact
+            <button className="block text-muted-foreground hover:text-foreground transition-colors">
+              About
             </button>
             <button 
               onClick={onContactClick}
-              className="w-full bg-accent hover:bg-accent/90 text-white px-6 py-2 rounded-lg font-medium transition-all"
-              data-testid="button-mobile-contact"
+              className="block text-muted-foreground hover:text-foreground transition-colors"
             >
-              Send Message
+              Contact
             </button>
           </div>
         </div>
